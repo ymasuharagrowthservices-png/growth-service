@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>グロースサービス | Growth Service</title>
+<meta name="description" content="カスタマーサクセス支援・AI業務自動化・外国人雇用コミュニティ・採用代行。グロースサービスが事業成長を支援します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #020d1a;
+  --bg2: #041628;
+  --bg3: #071e38;
+  --surface: rgba(6,30,58,0.6);
+  --surface2: rgba(10,40,75,0.5);
+  --blue-bright: #00b4ff;
+  --blue-mid: #0077cc;
+  --blue-deep: #003d6e;
+  --cyan: #00e5ff;
+  --cyan-dim: rgba(0,229,255,0.15);
+  --white: #ffffff;
+  --white70: rgba(255,255,255,0.7);
+  --white40: rgba(255,255,255,0.4);
+  --white15: rgba(255,255,255,0.08);
+  --border: rgba(0,180,255,0.2);
+  --border2: rgba(0,180,255,0.08);
+  --text: rgba(255,255,255,0.88);
+  --text-muted: rgba(255,255,255,0.5);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans JP',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  line-height:1.7;
+}
+
+/* ── CANVAS BG ── */
+#bg-canvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 90% 70% at 80% 10%,rgba(0,100,200,0.18) 0%,transparent 55%),
+    radial-gradient(ellipse 60% 50% at 10% 80%,rgba(0,60,120,0.14) 0%,transparent 50%),
+    radial-gradient(ellipse 40% 30% at 50% 50%,rgba(0,180,255,0.04) 0%,transparent 60%),
+    var(--bg);
+}
+#bg-canvas::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,180,255,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,180,255,0.04) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse 100% 100% at 50% 0%,black 0%,transparent 70%);
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:64px;padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(2,13,26,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border2);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;
+  color:var(--white);text-decoration:none;letter-spacing:0.06em;
+}
+.nav-logo .dot{color:var(--cyan);font-size:1.4rem;line-height:0;vertical-align:-2px}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  color:var(--white40);text-decoration:none;
+  font-size:0.82rem;font-weight:400;letter-spacing:0.06em;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--white)}
+.btn-nav{
+  background:transparent;
+  border:1px solid var(--blue-bright);
+  color:var(--blue-bright)!important;
+  padding:0.45rem 1.1rem;border-radius:2px;
+  font-size:0.78rem!important;font-weight:700!important;
+  letter-spacing:0.08em;
+  transition:all 0.2s;
+}
+.btn-nav:hover{background:var(--blue-bright);color:var(--bg)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--white40);transition:0.3s}
+
+/* ── SECTION SHELL ── */
+section{position:relative;z-index:1;padding:7rem 5%}
+.inner{max-width:1100px;margin:0 auto}
+.label{
+  font-family:'Syne',sans-serif;font-size:0.7rem;font-weight:700;
+  letter-spacing:0.2em;color:var(--cyan);text-transform:uppercase;
+  display:flex;align-items:center;gap:0.6rem;margin-bottom:0.8rem;
+}
+.label::before{content:'';display:block;width:28px;height:1px;background:var(--cyan);opacity:0.6}
+.h2{
+  font-family:'Syne',sans-serif;font-size:clamp(1.9rem,4vw,3rem);
+  font-weight:800;color:var(--white);line-height:1.1;
+  margin-bottom:1.2rem;letter-spacing:-0.02em;
+}
+.h2 em{font-style:normal;color:var(--blue-bright)}
+.desc{font-size:0.95rem;color:var(--text-muted);line-height:1.9;max-width:580px;font-weight:300}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding-top:64px;position:relative;z-index:1;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  border:1px solid var(--border);
+  background:rgba(0,180,255,0.07);
+  color:var(--blue-bright);
+  padding:0.4rem 1rem;border-radius:1px;
+  font-size:0.72rem;letter-spacing:0.14em;font-weight:500;
+  margin-bottom:2rem;text-transform:uppercase;
+}
+.blink{width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 6px var(--cyan)}50%{opacity:0.2;box-shadow:none}}
+.hero-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.8rem,7vw,5.5rem);
+  font-weight:800;color:var(--white);
+  line-height:1.0;letter-spacing:-0.03em;
+  margin-bottom:1.75rem;
+}
+.hero-title .line2{
+  display:block;
+  background:linear-gradient(90deg,var(--blue-bright),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:1.05rem;color:var(--text-muted);
+  line-height:1.85;max-width:520px;
+  font-weight:300;margin-bottom:3rem;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:linear-gradient(135deg,var(--blue-mid),var(--blue-bright));
+  color:var(--white);padding:0.85rem 2rem;border-radius:2px;
+  font-weight:700;font-size:0.9rem;text-decoration:none;
+  letter-spacing:0.04em;transition:all 0.25s;
+  border:1px solid transparent;
+}
+.btn-primary:hover{
+  background:linear-gradient(135deg,var(--blue-bright),var(--cyan));
+  transform:translateY(-2px);
+  box-shadow:0 8px 30px rgba(0,180,255,0.3);
+}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  border:1px solid var(--border);color:var(--white70);
+  padding:0.85rem 2rem;border-radius:2px;
+  font-weight:400;font-size:0.9rem;text-decoration:none;
+  transition:all 0.2s;
+}
+.btn-ghost:hover{border-color:var(--blue-bright);color:var(--white)}
+.hero-metrics{
+  display:flex;gap:2.5rem;margin-top:4.5rem;
+  padding-top:3rem;
+  border-top:1px solid var(--white15);
+}
+.metric-val{
+  font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;
+  color:var(--white);line-height:1;
+}
+.metric-val span{color:var(--cyan);font-size:1rem}
+.metric-key{font-size:0.72rem;color:var(--text-muted);margin-top:0.3rem;letter-spacing:0.06em}
+
+/* ── SERVICES ── */
+#services{background:transparent}
+.svc-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:1px;margin-top:3.5rem;
+  border:1px solid var(--border2);
+}
+.svc-card{
+  padding:2.25rem 2rem;
+  background:var(--surface);
+  border:none;
+  position:relative;overflow:hidden;
+  transition:background 0.3s;
+}
+.svc-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--blue-mid),var(--cyan));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.35s;
+}
+.svc-card:hover{background:var(--surface2)}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-num{
+  font-family:'Syne',sans-serif;font-size:0.68rem;
+  letter-spacing:0.16em;color:var(--blue-bright);
+  margin-bottom:1.5rem;opacity:0.7;
+}
+.svc-icon{
+  font-size:1.6rem;margin-bottom:1rem;
+  display:block;filter:saturate(1.2);
+}
+.svc-name{
+  font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;
+  color:var(--white);margin-bottom:0.75rem;line-height:1.4;
+}
+.svc-text{font-size:0.85rem;color:var(--text-muted);line-height:1.8;font-weight:300}
+.svc-tags{display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:1.25rem}
+.tag{
+  font-size:0.68rem;letter-spacing:0.06em;
+  border:1px solid var(--border);
+  color:var(--blue-bright);
+  padding:0.2rem 0.6rem;border-radius:1px;
+  background:rgba(0,180,255,0.06);
+}
+
+/* ── ABOUT ── */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:start;margin-top:3.5rem}
+.about-panel{
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:2px;padding:2.5rem;
+  position:relative;overflow:hidden;
+}
+.about-panel::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(0,180,255,0.12) 0%,transparent 70%);
+  pointer-events:none;
+}
+.about-handle{
+  font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;
+  color:var(--white);margin-bottom:0.2rem;
+}
+.about-badge{
+  font-size:0.7rem;letter-spacing:0.12em;color:var(--cyan);
+  font-weight:500;text-transform:uppercase;margin-bottom:1.75rem;display:block;
+}
+.exp-list{list-style:none}
+.exp-list li{
+  display:flex;gap:0.75rem;align-items:flex-start;
+  padding:0.65rem 0;
+  border-bottom:1px solid var(--white15);
+  font-size:0.85rem;color:var(--text-muted);line-height:1.5;font-weight:300;
+}
+.exp-list li::before{content:'→';color:var(--blue-bright);flex-shrink:0;margin-top:2px;font-size:0.8rem}
+.about-copy h3{
+  font-family:'Syne',sans-serif;font-size:1.65rem;font-weight:800;
+  color:var(--white);line-height:1.25;margin-bottom:1.1rem;
+}
+.about-copy p{font-size:0.92rem;color:var(--text-muted);line-height:1.9;font-weight:300;margin-bottom:0.9rem}
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;margin-top:1.5rem}
+.skill{
+  display:flex;align-items:center;gap:0.5rem;
+  font-size:0.82rem;color:var(--text-muted);
+}
+.skill::before{content:'';width:5px;height:5px;background:var(--cyan);border-radius:50%;flex-shrink:0}
+
+/* ── COMMUNITY ── */
+#community{background:transparent;overflow:hidden}
+.comm-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.comm-feats{margin-top:2.25rem}
+.comm-feat{
+  display:flex;gap:1rem;padding:1.25rem 0;
+  border-bottom:1px solid var(--white15);
+}
+.feat-dot{
+  width:38px;height:38px;flex-shrink:0;
+  border:1px solid var(--border);
+  background:rgba(0,180,255,0.08);
+  border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;
+}
+.feat-title{font-size:0.9rem;font-weight:600;color:var(--white);margin-bottom:0.2rem}
+.feat-text{font-size:0.82rem;color:var(--text-muted);line-height:1.6;font-weight:300}
+.comm-box{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:2px;padding:2.5rem;
+  position:relative;
+}
+.comm-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--blue-bright),transparent);
+}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem}
+.stat-box{
+  background:rgba(0,0,0,0.3);
+  border:1px solid var(--border2);
+  border-radius:2px;padding:1.1rem;text-align:center;
+}
+.stat-val{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;color:var(--cyan)}
+.stat-lbl{font-size:0.68rem;color:var(--text-muted);margin-top:0.2rem;letter-spacing:0.06em}
+.launch-note{
+  background:rgba(0,229,255,0.06);
+  border:1px solid rgba(0,229,255,0.2);
+  border-radius:2px;padding:0.9rem 1.1rem;
+  font-size:0.82rem;color:var(--cyan);line-height:1.6;
+  text-align:center;margin-bottom:1.5rem;
+}
+
+/* ── PRICING ── */
+#pricing{background:var(--bg2)}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:3.5rem}
+.price-card{
+  border:1px solid var(--border2);
+  background:var(--surface);
+  border-radius:2px;padding:2rem;
+  position:relative;transition:border-color 0.3s;
+}
+.price-card:hover{border-color:var(--border)}
+.price-card.featured{
+  border-color:var(--blue-bright);
+  background:rgba(0,60,120,0.35);
+}
+.featured-tag{
+  position:absolute;top:-1px;right:1.5rem;
+  background:var(--blue-bright);color:var(--bg);
+  font-size:0.66rem;font-weight:700;letter-spacing:0.1em;
+  padding:0.25rem 0.7rem;border-radius:0 0 3px 3px;
+}
+.p-tier{font-family:'Syne',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.2em;color:var(--blue-bright);text-transform:uppercase;margin-bottom:0.5rem}
+.p-name{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:1.25rem}
+.p-price{font-family:'Syne',sans-serif;font-size:2.3rem;font-weight:800;color:var(--white);line-height:1}
+.p-unit{font-size:0.78rem;color:var(--text-muted);margin-bottom:1.5rem;margin-top:0.2rem}
+.p-list{list-style:none;margin-bottom:1.5rem}
+.p-list li{
+  display:flex;align-items:flex-start;gap:0.5rem;
+  font-size:0.85rem;color:var(--text-muted);
+  padding:0.45rem 0;border-bottom:1px solid var(--white15);
+  font-weight:300;line-height:1.5;
+}
+.p-list li::before{content:'›';color:var(--cyan);font-size:1.1rem;flex-shrink:0;line-height:1.3}
+.p-note{font-size:0.76rem;color:var(--text-muted);opacity:0.7;margin-bottom:1.5rem;line-height:1.6}
+.btn-price{
+  display:block;text-align:center;
+  border:1px solid var(--border);
+  background:transparent;color:var(--white70);
+  padding:0.75rem;border-radius:2px;
+  font-size:0.85rem;font-weight:500;text-decoration:none;
+  letter-spacing:0.04em;transition:all 0.2s;
+}
+.btn-price:hover{border-color:var(--blue-bright);color:var(--blue-bright)}
+.btn-price.blue{background:var(--blue-mid);border-color:var(--blue-mid);color:var(--white)}
+.btn-price.blue:hover{background:var(--blue-bright);border-color:var(--blue-bright)}
+
+/* ── CONTACT ── */
+#contact{background:transparent}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;margin-top:3.5rem;align-items:start}
+.contact-info h3{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;color:var(--white);margin-bottom:1rem;line-height:1.3}
+.contact-info p{font-size:0.9rem;color:var(--text-muted);line-height:1.9;font-weight:300;margin-bottom:1.5rem}
+.contact-row{
+  display:flex;gap:0.75rem;align-items:flex-start;
+  padding:0.7rem 0;border-bottom:1px solid var(--white15);
+  font-size:0.85rem;color:var(--text-muted);
+}
+.contact-row strong{color:var(--white70);font-weight:500;min-width:80px}
+form{display:flex;flex-direction:column;gap:1.2rem}
+.fg{display:flex;flex-direction:column;gap:0.4rem}
+label{font-size:0.78rem;font-weight:500;color:var(--white70);letter-spacing:0.04em}
+label em{color:#ff6b6b;font-style:normal}
+input,textarea,select{
+  padding:0.75rem 1rem;
+  background:rgba(0,20,50,0.7);
+  border:1px solid var(--border2);
+  border-radius:2px;
+  font-family:'Noto Sans JP',sans-serif;
+  font-size:0.88rem;color:var(--white);
+  transition:border-color 0.2s;outline:none;
+  appearance:none;-webkit-appearance:none;
+}
+input::placeholder,textarea::placeholder{color:var(--text-muted)}
+input:focus,textarea:focus,select:focus{border-color:var(--blue-bright)}
+textarea{resize:vertical;min-height:110px}
+select option{background:#041628}
+.form-note{font-size:0.76rem;color:var(--text-muted);line-height:1.6}
+.btn-submit{
+  background:linear-gradient(135deg,var(--blue-mid),var(--blue-bright));
+  border:none;color:var(--white);
+  padding:0.9rem 2rem;border-radius:2px;
+  font-family:'Noto Sans JP',sans-serif;
+  font-size:0.9rem;font-weight:700;
+  cursor:pointer;letter-spacing:0.06em;
+  transition:all 0.2s;
+}
+.btn-submit:hover{
+  background:linear-gradient(135deg,var(--blue-bright),var(--cyan));
+  box-shadow:0 6px 24px rgba(0,180,255,0.35);
+  transform:translateY(-1px);
+}
+
+/* ── TOKUSHOHO ── */
+#tokushoho{background:var(--bg3)}
+.tbl{width:100%;border-collapse:collapse;margin-top:2rem}
+.tbl tr{border-bottom:1px solid var(--border2)}
+.tbl th{
+  text-align:left;padding:0.9rem 1.25rem;
+  font-size:0.82rem;font-weight:500;color:var(--white70);
+  background:var(--surface);width:200px;vertical-align:top;
+}
+.tbl td{
+  padding:0.9rem 1.25rem;
+  font-size:0.85rem;color:var(--text-muted);
+  background:rgba(4,22,40,0.5);line-height:1.7;font-weight:300;
+}
+.tbl-note{font-size:0.76rem;color:var(--text-muted);margin-top:1rem;line-height:1.7;opacity:0.7}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bg);
+  border-top:1px solid var(--white15);
+  padding:2.5rem 5%;
+  text-align:center;position:relative;z-index:1;
+}
+.footer-logo{
+  font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;
+  color:var(--white);margin-bottom:1rem;letter-spacing:0.06em;
+}
+.footer-logo .dot{color:var(--cyan)}
+.footer-nav{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.footer-nav a{font-size:0.78rem;color:var(--text-muted);text-decoration:none;letter-spacing:0.04em;transition:color 0.2s}
+.footer-nav a:hover{color:var(--white)}
+.footer-copy{font-size:0.72rem;color:var(--text-muted);opacity:0.5}
+
+/* ── ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.65s,transform 0.65s}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .nav-links.open{
+    display:flex;flex-direction:column;position:fixed;
+    top:64px;left:0;right:0;background:var(--bg2);
+    padding:1.5rem 5%;gap:1.5rem;
+    border-top:1px solid var(--white15);
+  }
+  .about-grid,.comm-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem}
+  .hero-metrics{flex-wrap:wrap;gap:1.5rem}
+  .skill-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="bg-canvas"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">GROWTH<span class="dot">.</span></a>
+  <ul class="nav-links" id="nav">
+    <li><a href="#services">サービス</a></li>
+    <li><a href="#about">私たちについて</a></li>
+    <li><a href="#community">コミュニティ</a></li>
+    <li style="display:none"><a href="#pricing">料金</a></li>
+    <li><a href="#contact" class="btn-nav">お問い合わせ</a></li>
+  </ul>
+  <button class="hamburger" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="inner">
+    <div class="hero-badge"><div class="blink"></div>GROWTH SERVICE — 個人事業</div>
+    <h1 class="hero-title">
+      事業成長を、<br>
+      <span class="line2">次のステージへ。</span>
+    </h1>
+    <p class="hero-sub">
+      カスタマーサクセス支援・AI業務自動化・<br>
+      外国人雇用コミュニティ運営・採用代行。<br>
+      4領域の専門知識で、貴社の課題を解決します。
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">無料相談を申し込む →</a>
+      <a href="#services" class="btn-ghost">サービスを見る</a>
+    </div>
+    <div class="hero-metrics">
+      <div>
+        <div class="metric-val">4<span>領域</span></div>
+        <div class="metric-key">専門サービス</div>
+      </div>
+      <div>
+        <div class="metric-val">48<span>h</span></div>
+        <div class="metric-key">初回返信保証</div>
+      </div>
+      <div>
+        <div class="metric-val">AI<span>活用</span></div>
+        <div class="metric-key">業務自動化対応</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="inner">
+    <div class="label">Services</div>
+    <h2 class="h2">提供サービス</h2>
+    <p class="desc">課題の性質に合わせて4領域から最適な支援を提供します。</p>
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <div class="svc-num">01</div>
+        <span class="svc-icon">🎯</span>
+        <div class="svc-name">カスタマーサクセス支援</div>
+        <p class="svc-text">顧客の成功を設計し、継続的な価値提供の仕組みを構築します。チャーン防止・オンボーディング最適化・ヘルスチェック設計まで一気通貫で対応。</p>
+        <div class="svc-tags">
+          <span class="tag">チャーン防止</span>
+          <span class="tag">オンボーディング</span>
+          <span class="tag">KPI設計</span>
+        </div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-num">02</div>
+        <span class="svc-icon">🤖</span>
+        <div class="svc-name">AI業務自動化</div>
+        <p class="svc-text">Claude Code・GAS・各種APIを活用し、繰り返し業務を自動化します。コンテンツ生成・データ集計・通知フローなど、貴社業務に合わせたシステムを構築。</p>
+        <div class="svc-tags">
+          <span class="tag">Claude Code</span>
+          <span class="tag">GAS</span>
+          <span class="tag">API連携</span>
+        </div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-num">03</div>
+        <span class="svc-icon">🌏</span>
+        <div class="svc-name">外国人雇用コミュニティ運営</div>
+        <p class="svc-text">外国人雇用関係者のための情報プラットフォーム・コミュニティを運営。ビザ手続き実務情報の発信から採用企業×専門家のマッチングまで。</p>
+        <div class="svc-tags">
+          <span class="tag">特定技能</span>
+          <span class="tag">ビザ手続き</span>
+          <span class="tag">マッチング</span>
+        </div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-num">04</div>
+        <span class="svc-icon">👥</span>
+        <div class="svc-name">採用代行</div>
+        <p class="svc-text">求人票作成から候補者スクリーニング・面接調整まで採用業務を包括的に代行。人材要件の整理から入社後フォローまで採用成功にコミットします。</p>
+        <div class="svc-tags">
+          <span class="tag">求人票作成</span>
+          <span class="tag">候補者選定</span>
+          <span class="tag">面接調整</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="inner">
+    <div class="label">About</div>
+    <h2 class="h2">グロースサービスについて</h2>
+    <div class="about-grid">
+      <div class="about-panel reveal">
+        <div class="about-handle">グロースサービス</div>
+        <span class="about-badge">GROWTH SERVICE — 個人事業</span>
+        <ul class="exp-list">
+          <li>カスタマーサクセスの実務経験</li>
+          <li>外国人雇用・ビザ手続きの実務知識</li>
+          <li>AI・自動化ツール活用による業務効率化</li>
+          <li>採用業務の上流〜下流まで対応</li>
+          <li>スタートアップ〜中小企業の支援実績</li>
+        </ul>
+      </div>
+      <div class="about-copy reveal">
+        <h3>現場実務から生まれた、<br>4つの専門領域。</h3>
+        <p>グロースサービスは、事業成長に直結する4つの領域で個人事業として支援を提供しています。大企業にはできない機動力と、現場実務に根ざした専門知識が強みです。</p>
+        <p>特に外国人雇用分野では、ビザ申請・手続き実務の経験を活かし、採用企業・行政書士・人材紹介会社が集まるコミュニティプラットフォームを構築中です。</p>
+        <div class="skill-grid">
+          <div class="skill">カスタマーサクセス実務</div>
+          <div class="skill">AI業務自動化の設計</div>
+          <div class="skill">外国人雇用の専門知識</div>
+          <div class="skill">採用プロセス全体設計</div>
+          <div class="skill">データドリブンな改善</div>
+          <div class="skill">迅速なレスポンス体制</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="inner">
+    <div class="comm-grid">
+      <div class="reveal">
+        <div class="label">Community</div>
+        <h2 class="h2">日本最大の<br><em>外国人雇用</em><br>関係者コミュニティ</h2>
+        <p class="desc">採用企業・行政書士・社労士・登録支援機関・人材紹介会社が集まる情報プラットフォームを構築中。特定技能・技術人文・技能実習の実務情報を発信します。</p>
+        <div class="comm-feats">
+          <div class="comm-feat">
+            <div class="feat-dot">📚</div>
+            <div>
+              <div class="feat-title">実務情報の継続発信</div>
+              <div class="feat-text">ビザ手続き・在留資格・採用コストの実務記事を毎週公開</div>
+            </div>
+          </div>
+          <div class="comm-feat">
+            <div class="feat-dot">💬</div>
+            <div>
+              <div class="feat-title">専門家コミュニティ</div>
+              <div class="feat-text">掲示板・チャットで外国人雇用の疑問を専門家に直接質問</div>
+            </div>
+          </div>
+          <div class="comm-feat">
+            <div class="feat-dot">🤝</div>
+            <div>
+              <div class="feat-title">マッチング支援</div>
+              <div class="feat-text">採用企業と信頼できる人材紹介会社・支援機関をつなぐ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="comm-box reveal">
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-val">4</div><div class="stat-lbl">対象セグメント</div></div>
+          <div class="stat-box"><div class="stat-val">無料</div><div class="stat-lbl">コミュニティ参加</div></div>
+          <div class="stat-box"><div class="stat-val">週3本</div><div class="stat-lbl">記事更新頻度</div></div>
+          <div class="stat-box"><div class="stat-val">48h</div><div class="stat-lbl">質問回答目安</div></div>
+        </div>
+        <div class="launch-note">
+          2026年内ローンチ予定<br>
+          <span style="font-size:0.75rem;opacity:0.7">現在βテスター募集中。お問い合わせよりご連絡ください。</span>
+        </div>
+        <a href="#contact" class="btn-primary" style="display:flex;justify-content:center;text-decoration:none">βテスターに申し込む →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="display:none">
+  <div class="inner">
+    <div class="label">Pricing</div>
+    <h2 class="h2">料金プラン</h2>
+    <p class="desc">まずは無料相談から。課題をヒアリングしたうえで最適なプランをご提案します。</p>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <div class="p-tier">Starter</div>
+        <div class="p-name">スポット相談</div>
+        <div class="p-price">¥30,000</div>
+        <div class="p-unit">〜 / 回（90分）</div>
+        <ul class="p-list">
+          <li>課題整理・方向性のご相談</li>
+          <li>CS・採用・AI活用の相談</li>
+          <li>外国人雇用の実務相談</li>
+          <li>後日議事録メール送付</li>
+        </ul>
+        <div class="p-note">初回は無料相談（30分）をご利用ください。</div>
+        <a href="#contact" class="btn-price">無料相談を申し込む</a>
+      </div>
+      <div class="price-card featured reveal">
+        <div class="featured-tag">RECOMMENDED</div>
+        <div class="p-tier">Standard</div>
+        <div class="p-name">月額顧問プラン</div>
+        <div class="p-price">¥50,000</div>
+        <div class="p-unit">〜 / 月</div>
+        <ul class="p-list">
+          <li>月2回のオンラインMTG</li>
+          <li>Slack・メールでの随時相談</li>
+          <li>CS・採用・AI活用の継続支援</li>
+          <li>月次レポート提出</li>
+          <li>外国人雇用コミュニティ優先掲載</li>
+        </ul>
+        <div class="p-note">3ヶ月〜のご契約をお願いしております。</div>
+        <a href="#contact" class="btn-price blue">相談する</a>
+      </div>
+      <div class="price-card reveal">
+        <div class="p-tier">Enterprise</div>
+        <div class="p-name">プロジェクト型</div>
+        <div class="p-price">要相談</div>
+        <div class="p-unit">プロジェクト単位</div>
+        <ul class="p-list">
+          <li>AI自動化システムの構築</li>
+          <li>採用代行（要件定義〜内定）</li>
+          <li>CS組織の立ち上げ支援</li>
+          <li>外国人雇用プロセス設計</li>
+        </ul>
+        <div class="p-note">内容・規模により個別にお見積もりします。</div>
+        <a href="#contact" class="btn-price">お問い合わせ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="inner">
+    <div class="label">Contact</div>
+    <h2 class="h2">お問い合わせ</h2>
+    <div class="contact-grid">
+      <div class="reveal">
+        <h3>まずはお気軽に<br>ご相談ください。</h3>
+        <p>初回相談は無料です。現在の課題や目標をお聞かせいただき、最適なご支援の形をご提案します。</p>
+        <div class="contact-row"><strong>屋号</strong>グロースサービス</div>
+        <div class="contact-row"><strong>代表者</strong>増原 雄太</div>
+        <div class="contact-row"><strong>対応時間</strong>平日・土日祝 9:00〜21:00</div>
+      </div>
+      <form class="reveal" onsubmit="handleSubmit(event)">
+        <div class="fg">
+          <label>お名前<em>*</em></label>
+          <input type="text" placeholder="山田 太郎" required>
+        </div>
+        <div class="fg">
+          <label>会社名・屋号<em>*</em></label>
+          <input type="text" placeholder="株式会社〇〇" required>
+        </div>
+        <div class="fg">
+          <label>メールアドレス<em>*</em></label>
+          <input type="email" placeholder="your@email.com" required>
+        </div>
+        <div class="fg">
+          <label>ご相談内容<em>*</em></label>
+          <select required>
+            <option value="">選択してください</option>
+            <option>カスタマーサクセス支援</option>
+            <option>AI業務自動化</option>
+            <option>外国人雇用コミュニティ</option>
+            <option>採用代行</option>
+            <option>その他・複数の領域</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>詳細・ご要望</label>
+          <textarea placeholder="現在の課題や背景をお書きください。"></textarea>
+        </div>
+        <p class="form-note">送信いただいた個人情報は、お問い合わせへの返信のみに使用します。</p>
+        <button type="submit" class="btn-submit" id="submitBtn">送信する →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 特定商取引法 -->
+<section id="tokushoho">
+  <div class="inner">
+    <div class="label">Legal</div>
+    <h2 class="h2" style="font-size:1.6rem">特定商取引法に基づく表示</h2>
+    <table class="tbl">
+      <tr><th>販売業者</th><td>グロースサービス</td></tr>
+      <tr><th>運営責任者</th><td>増原 雄太</td></tr>
+      <tr><th>所在地</th><td>請求があれば遅滞なく開示いたします。</td></tr>
+      <tr><th>電話番号</th><td>請求があれば遅滞なく開示いたします。（お問い合わせはメールにてお願いします）</td></tr>
+      <tr><th>メールアドレス</th><td>お問い合わせフォームよりご連絡ください。</td></tr>
+      <tr><th>販売価格</th><td>各サービスページに記載の金額（消費税込み）</td></tr>
+      <tr><th>サービス提供時期</th><td>ご入金確認後、別途合意した日程にて提供開始</td></tr>
+      <tr><th>支払い方法</th><td>クレジットカード（Stripe）</td></tr>
+      <tr><th>支払い時期</th><td>クレジットカード：注文時</td></tr>
+      <tr><th>返品・キャンセル</th><td>サービス提供開始後のキャンセルはお受けできません。提供開始前のキャンセルは全額返金いたします。デジタルコンテンツ（記事・資料等）は購入後の返品・返金はお受けできません。</td></tr>
+    </table>
+    <p class="tbl-note">※ 特定商取引法第11条に基づき、住所・電話番号は請求があれば遅滞なく開示いたします。</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">GROWTH<span class="dot">.</span></div>
+  <nav class="footer-nav">
+    <a href="#services">サービス</a>
+    <a href="#about">会社情報</a>
+    <a href="#community">コミュニティ</a>
+    <a href="#contact">お問い合わせ</a>
+    <a href="#tokushoho">特定商取引法</a>
+  </nav>
+  <p class="footer-copy">© 2026 グロースサービス. All rights reserved.</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in'), i * 90);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// 料金セクション切り替え: URLに ?pricing=1 を付けると表示
+// 例: https://your-domain.com/?pricing=1
+const params = new URLSearchParams(location.search);
+if (params.get('pricing') === '1') {
+  const ps = document.getElementById('pricing');
+  ps.style.display = 'block';
+  document.querySelectorAll('a[href="#pricing"]').forEach(a => {
+    a.parentElement.style.display = '';
+    a.style.display = '';
+  });
+}
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = '送信完了しました ✓';
+  btn.style.background = 'linear-gradient(135deg,#0f6e56,#1d9e75)';
+  btn.disabled = true;
+}
+
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('nav').classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
